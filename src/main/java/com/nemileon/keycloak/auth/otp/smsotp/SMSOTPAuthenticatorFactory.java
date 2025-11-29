@@ -1,4 +1,4 @@
-package com.nemileon.keycloak.auth.otp.smssender;
+package com.nemileon.keycloak.auth.otp.smsotp;
 
 import org.keycloak.Config;
 import org.keycloak.authentication.Authenticator;
@@ -11,16 +11,16 @@ import org.keycloak.provider.ProviderConfigProperty;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SMSSenderAuthenticatorFactory implements AuthenticatorFactory {
+public class SMSOTPAuthenticatorFactory implements AuthenticatorFactory {
 
     @Override
     public String getDisplayType() {
-        return SMSSenderProperties.CONFIG_DISPLAY_TYPE;
+        return SMSOTPProperties.CONFIG_DISPLAY_TYPE;
     }
 
     @Override
     public String getReferenceCategory() {
-        return SMSSenderProperties.CONFIG_DISPLAY_TYPE;
+        return SMSOTPProperties.CONFIG_DISPLAY_TYPE;
     }
 
     @Override
@@ -44,7 +44,7 @@ public class SMSSenderAuthenticatorFactory implements AuthenticatorFactory {
 
     @Override
     public String getHelpText() {
-        return SMSSenderProperties.CONFIG_HELPER_TEXT;
+        return SMSOTPProperties.CONFIG_HELPER_TEXT;
     }
 
     @Override
@@ -52,11 +52,11 @@ public class SMSSenderAuthenticatorFactory implements AuthenticatorFactory {
         List<ProviderConfigProperty> configProperties = new ArrayList<>();
 
         ProviderConfigProperty phoneNumberProperty = new ProviderConfigProperty();
-        phoneNumberProperty.setName(SMSSenderProperties.CONFIG_PROPERTY_PHONE_ATTR_NAME);
+        phoneNumberProperty.setName(SMSOTPProperties.CONFIG_PROPERTY_PHONE_ATTR_NAME);
         phoneNumberProperty.setLabel("Phone Number Attribute");
         phoneNumberProperty.setHelpText("The name of the user-attribute that holds the phone number");
         phoneNumberProperty.setType(ProviderConfigProperty.STRING_TYPE);
-        phoneNumberProperty.setDefaultValue(SMSSenderProperties.DEFAULT_PHONE_ATTR);
+        phoneNumberProperty.setDefaultValue(SMSOTPProperties.DEFAULT_PHONE_ATTR);
 
         configProperties.add(phoneNumberProperty);
         return configProperties;
@@ -64,7 +64,7 @@ public class SMSSenderAuthenticatorFactory implements AuthenticatorFactory {
 
     @Override
     public Authenticator create(KeycloakSession keycloakSession) {
-        return new SMSSenderAuthenticator();
+        return new SMSOTPAuthenticator();
     }
 
     @Override
@@ -84,6 +84,6 @@ public class SMSSenderAuthenticatorFactory implements AuthenticatorFactory {
 
     @Override
     public String getId() {
-        return SMSSenderProperties.PROVIDER_ID;
+        return SMSOTPProperties.PROVIDER_ID;
     }
 }
